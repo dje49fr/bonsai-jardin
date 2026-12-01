@@ -736,7 +736,7 @@ function homeBody(){
     const sub=x.k==='event'?treeName(x.ev.treeId)+(x.ev.note?' · '+x.ev.note:''):x.type==='protection'?`${x.tree.name} · mettre à l'abri du gel`:x.tree.name;
     rows.push({type:x.type,title:CARE[x.type].label,sub,st:x.late>0?'late':'todo',late:x.late,js:x.k==='event'?`act('${x.type}',null,'${x.ev.id}')`:`act('${x.type}','${x.tree.id}')`});
   });
-  return `${syncTop}<section class="section"><h2 class="sec-title">Aujourd'hui</h2><p class="sec-sub">Tableau de bord</p>
+  return `${syncTop}${S.trees.length?'':'<section class="section"><div class="card connect"><b>🌱 Ta collection est vide</b><p>Ajoute ton premier bonsaï pour suivre ses soins.</p><button class="btn block" onclick="openTreeForm()"><i class="fa-solid fa-plus"></i> Ajouter un bonsaï</button></div></section>'}<section class="section"><h2 class="sec-title">Aujourd'hui</h2><p class="sec-sub">Tableau de bord</p>
   <div class="hscroll">
     <div class="dash" onclick="go('collection')"><h4>Mes Bonsaïs : ${S.trees.length}</h4><div class="line"><i class="fa-solid fa-droplet" style="color:#3b8ed8"></i>${waters.length?`${waters.length} à arroser`:'Tout est arrosé'}</div></div>
     <div class="dash" onclick="document.getElementById('todo').scrollIntoView({behavior:'smooth'})"><h4>Soins rapides</h4><div class="line"><i class="fa-solid fa-calendar-day" style="color:#d64545"></i><span>${others.length} intervention${others.length>1?'s':''} prévue${others.length>1?'s':''}</span></div></div>
@@ -955,7 +955,7 @@ function openSettings(){
   ${S.user.photo?`<button class="lrow" onclick="S.user.photo=null;save();render();openSettings()"><i class="fa-solid fa-user"></i>Retirer la photo de profil</button>`:''}
   <button class="lrow" onclick="resetDemo()"><i class="fa-solid fa-rotate"></i>Recharger la démo</button>
   <button class="lrow dangerous" onclick="wipeAll()"><i class="fa-solid fa-trash"></i>Tout effacer</button></div>
-  <p class="foot">Bonsaï Jardin · données enregistrées sur cet appareil${M.email?' et synchronisées dans le dossier « Bonsaï Jardin » de ton Google Drive':''}.</p></div>`,{kind:'settings'});
+  <p class="foot">Bonsaï Jardin v1.1 · données enregistrées sur cet appareil${M.email?' et synchronisées dans le dossier « Bonsaï Jardin » de ton Google Drive':''}.</p></div>`,{kind:'settings'});
 }
 function exportData(){
   const photos={}; photoRefs(S).forEach(id=>{if(PHOTOS.has(id)) photos[id]=PHOTOS.get(id)});
@@ -1022,7 +1022,7 @@ render();
   try{idb=await idbOpen();await idbLoadAll()}catch(e){}
   migratePhotos(); render(); initGis();
   if(tokValid()) syncNow(); else if(M.email) setSync('auth');
-  if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js').catch(()=>{});
+  if('serviceWorker' in navigator&&location.protocol==='https:') navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(()=>{});
 })();
 </script>
 </body>
