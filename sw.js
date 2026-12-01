@@ -1,6 +1,6 @@
 // Bonsaï Jardin — fonctionnement hors ligne
 // Changez le numéro de version pour forcer la mise à jour du cache.
-const CACHE = 'bonsai-jardin-v1';
+const CACHE = 'bonsai-jardin-v2';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png'];
 const CDN = /^(fonts\.googleapis\.com|fonts\.gstatic\.com|cdnjs\.cloudflare\.com)$/;
 
@@ -27,7 +27,7 @@ self.addEventListener('fetch', e => {
   // Page principale : réseau d'abord (mises à jour), cache si hors ligne
   if (req.mode === 'navigate') {
     e.respondWith(
-      fetch(req)
+      fetch(req, { cache: 'no-cache' })
         .then(res => { const copy = res.clone(); caches.open(CACHE).then(c => c.put('./index.html', copy)); return res; })
         .catch(() => caches.match('./index.html'))
     );
