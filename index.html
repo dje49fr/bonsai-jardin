@@ -36,4 +36,405 @@ header.small h1.hello{margin-bottom:2px}
 .avatar{width:46px;height:46px;border-radius:50%;border:2px solid #fff;background:var(--accent);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;overflow:hidden;flex:none;padding:0;box-shadow:var(--shadow)}
 .avatar img{width:100%;height:100%;object-fit:cover}
 .avatar.lg{width:72px;height:72px;font-size:28px}
-.search
+.search{display:flex;align-items:center;gap:10px;background:#fff;border-radius:999px;padding:13px 18px;box-shadow:var(--shadow)}
+.search i,.search svg{color:#7d877f}
+.search input{border:0;outline:0;flex:1;font:inherit;font-size:15px;background:transparent;color:var(--ink);min-width:0}
+
+/* Sections */
+.section{padding:20px 20px 0}
+.sec-title{font-size:20px;font-weight:800;margin:0;letter-spacing:-.2px}
+.sec-sub{font-size:13px;color:var(--muted);margin:2px 0 12px}
+.hscroll{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -20px;padding:2px 20px 10px;scrollbar-width:none}
+.hscroll::-webkit-scrollbar{display:none}
+.dash{flex:0 0 46%;min-width:158px;background:#fff;border-radius:var(--r);padding:14px;box-shadow:var(--shadow);scroll-snap-align:start;cursor:pointer}
+.dash h4{margin:0 0 10px;font-size:15px;font-weight:700;padding-bottom:10px;border-bottom:1px solid var(--line);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dash .line{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:500}
+.dash .line i,.dash .line svg{font-size:17px;flex:none}
+.dash small{display:block;color:var(--muted);font-size:12px}
+.fav{flex:0 0 56%;background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);scroll-snap-align:start;cursor:pointer}
+.fav .img{height:132px}
+.fav .name{padding:11px 14px;font-weight:700}
+.img{background:#e4ecda;overflow:hidden}
+.img svg,.img img{width:100%;height:100%;object-fit:cover;display:block}
+
+/* Listes de tâches */
+.card{background:#fff;border-radius:var(--r);box-shadow:var(--shadow)}
+.list{padding:2px 16px}
+.task{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+.task:last-child{border-bottom:0}
+.ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;font-size:16px}
+.task .body{flex:1;min-width:0}
+.task .t{font-weight:700}
+.task .s{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.task .s.wrap{white-space:normal}
+.task .d{font-size:12px;color:#98a198;margin-top:4px}
+.muted{color:var(--muted);font-weight:500}
+.side{display:flex;flex-direction:column;align-items:flex-end;gap:8px;flex:none}
+.pill{font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--redbg);color:var(--red);white-space:nowrap}
+.pill.late{background:var(--red);color:#fff}
+.pill.ok{background:#e3f1e8;color:var(--accent)}
+.pill.plan{background:#eceee8;color:#5b665e}
+.btn{border:0;border-radius:999px;background:var(--accent);color:#fff;font-weight:700;padding:10px 18px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.sm{padding:8px 16px;font-size:14px}
+.btn.ghost{background:#e6efe0;color:var(--accent)}
+.btn.danger{background:var(--redbg);color:var(--red)}
+.btn.block{width:100%;padding:14px}
+.icon-btn{border:0;background:none;color:#a7aea7;padding:6px;font-size:14px}
+.jphoto{width:100%;max-height:220px;object-fit:cover;border-radius:12px;margin-top:8px;display:block}
+.empty{padding:26px 16px;text-align:center;color:var(--muted)}
+.empty i,.empty svg{font-size:28px;color:#9fbf8a;display:block;margin:0 auto 8px}
+.empty-s{padding:16px 0;color:var(--muted);font-size:14px}
+.badge-date{width:44px;flex:none;text-align:center;background:#eef3ea;border-radius:12px;padding:6px 0;color:var(--accent);font-weight:800;line-height:1.1}
+.badge-date small{display:block;font-size:10px;font-weight:700;text-transform:uppercase}
+
+/* Collection */
+.chips{display:flex;gap:8px;overflow-x:auto;margin:0 -20px;padding:0 20px 2px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{border:1px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;white-space:nowrap;color:var(--ink)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tcard{background:#fff;border-radius:var(--r);overflow:hidden;box-shadow:var(--shadow);position:relative;cursor:pointer}
+.tcard .img{height:124px}
+.tcard .info{padding:10px 12px 12px}
+.tcard .n{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcard .sp{font-size:12px;color:var(--muted);font-style:italic;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcard .st{font-size:12px;font-weight:700;margin-top:6px;display:flex;gap:6px;align-items:center}
+.heart{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.92);border:0;color:#c3c8c1;display:grid;place-items:center}
+.heart.on,.round.favon{color:#e0525b}
+
+/* Calendrier */
+.cal{padding:14px}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}
+.cal-head b{font-size:17px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:3px;text-align:center}
+.dow{font-size:11px;color:var(--muted);font-weight:700;padding:6px 0}
+.day{aspect-ratio:1;border-radius:12px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:14px;border:0;background:none;color:var(--ink);padding:0}
+.day.today{box-shadow:inset 0 0 0 2px var(--accent);font-weight:800}
+.day.sel{background:var(--accent);color:#fff}
+.dots{display:flex;gap:2px;height:5px;margin-top:3px}
+.dots span{width:5px;height:5px;border-radius:50%}
+.round{width:40px;height:40px;border-radius:50%;border:0;background:rgba(255,255,255,.94);font-size:16px;color:var(--ink);display:grid;place-items:center;box-shadow:var(--shadow);flex:none}
+.round.flat{background:#eef3ea;box-shadow:none;width:36px;height:36px}
+.sel-input{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;font:inherit;color:var(--ink)}
+
+/* Barre de navigation */
+nav.tabbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:480px;background:#e2efd8;border-radius:22px 22px 0 0;display:flex;padding:4px 8px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -4px 16px rgba(0,0,0,.06);z-index:20}
+.tab{flex:1;border:0;background:none;font-size:12px;color:#4d5a51;display:flex;flex-direction:column;align-items:center;gap:5px;padding:12px 0 4px;position:relative}
+.tab i,.tab svg{font-size:21px}
+.tab.on{color:var(--accent);font-weight:700}
+.tab.on::before{content:'';position:absolute;top:0;left:20%;right:20%;height:3px;border-radius:3px;background:var(--accent)}
+.fab{position:fixed;bottom:calc(96px + env(safe-area-inset-bottom));right:max(20px,calc(50% - 220px));width:58px;height:58px;border-radius:50%;background:var(--accent);color:#fff;border:0;font-size:22px;box-shadow:0 8px 20px rgba(31,107,79,.35);z-index:19;display:grid;place-items:center}
+
+/* Feuille modale */
+.backdrop{position:fixed;inset:0;background:rgba(20,30,20,.42);opacity:0;pointer-events:none;transition:opacity .25s;z-index:40}
+.backdrop.open{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:50%;bottom:0;transform:translate(-50%,105%);width:100%;max-width:480px;max-height:93vh;overflow-y:auto;background:var(--cream);border-radius:24px 24px 0 0;transition:transform .32s cubic-bezier(.2,.8,.2,1);z-index:41;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+.sheet.open{transform:translate(-50%,0)}
+.grab{width:42px;height:5px;border-radius:3px;background:#cfd6c8;margin:10px auto 6px}
+.pad{padding:6px 20px 10px}
+.sheet-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.sheet-head h2{margin:0;font-size:21px}
+.hero{position:relative;height:250px;margin:-21px 0 0}
+.hero .img{height:100%}
+.hero-btns{position:absolute;top:26px;left:14px;right:14px;display:flex;justify-content:space-between}
+.tname{margin:6px 0 2px;font-size:24px;letter-spacing:-.3px}
+.tsp{color:var(--muted);font-style:italic;margin-bottom:12px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:#e3eedb;color:#2c5a43;font-size:12px;font-weight:600;padding:5px 10px;border-radius:999px}
+.h3{font-size:16px;margin:22px 0 10px;display:flex;align-items:baseline;gap:8px}
+.h3 small{font-size:12px;color:var(--muted);font-weight:500}
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ctile{background:#fff;border-radius:16px;padding:12px;border:0;text-align:left;box-shadow:var(--shadow);display:flex;gap:10px;align-items:flex-start;color:var(--ink)}
+.ctile .ic{width:34px;height:34px;font-size:14px;border-radius:10px}
+.ctile .l{font-weight:700;font-size:14px;line-height:1.2}
+.ctile .m{font-size:12px;color:var(--muted);margin-top:2px}
+.red{color:var(--red)}
+.notes{padding:14px 16px;font-size:14px;line-height:1.5}
+.row-btns{display:flex;gap:8px;margin-top:20px}
+.row-btns .btn{flex:1}
+.row-btns .btn.danger{flex:0 0 52px}
+
+/* Formulaires */
+.field{margin-bottom:12px}
+.field label{font-size:13px;font-weight:600;color:var(--muted);display:block;margin-bottom:6px}
+.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px;font:inherit;font-size:15px;color:var(--ink);outline:none}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:#9cc28a}
+.field textarea{min-height:84px;resize:vertical}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.check{display:flex;gap:10px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:12px;font-size:14px}
+.check input{width:20px;height:20px;accent-color:var(--accent)}
+.photo-pick{display:flex;gap:12px;align-items:center;margin-bottom:14px}
+.photo-pick .img{width:110px;height:90px;border-radius:14px;flex:none}
+.pp-btns{display:flex;flex-direction:column;gap:8px;align-items:flex-start}
+.subhead{font-size:13px;font-weight:800;color:var(--accent);text-transform:uppercase;letter-spacing:.6px;margin:16px 0 10px}
+.profile{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.stat{background:#fff;border-radius:16px;padding:12px;text-align:center;box-shadow:var(--shadow)}
+.stat b{display:block;font-size:22px;color:var(--accent)}
+.stat span{font-size:12px;color:var(--muted)}
+.lrow{display:flex;gap:12px;align-items:center;width:100%;border:0;background:none;padding:14px 0;border-bottom:1px solid var(--line);text-align:left;color:var(--ink);font-weight:600}
+.lrow:last-child{border-bottom:0}
+.lrow i,.lrow svg{width:22px;color:var(--accent)}
+.lrow.dangerous,.lrow.dangerous i,.lrow.dangerous svg{color:var(--red)}
+.foot{font-size:12px;color:var(--muted);text-align:center;margin-top:18px;line-height:1.5}
+
+/* Dialogue + toast */
+.dlg{position:fixed;inset:0;background:rgba(20,30,20,.45);display:none;align-items:center;justify-content:center;z-index:70;padding:24px}
+.dlg.open{display:flex}
+.dlg-box{background:#fff;border-radius:20px;padding:20px;max-width:340px;width:100%}
+.dlg-box p{margin:0 0 18px;line-height:1.45}
+.dlg-box .row{display:flex;gap:8px;justify-content:flex-end}
+#toast{position:fixed;bottom:calc(104px + env(safe-area-inset-bottom));left:50%;transform:translate(-50%,16px);background:#1d2a22;color:#fff;padding:12px 16px;border-radius:14px;opacity:0;pointer-events:none;transition:.25s;z-index:80;display:flex;gap:14px;align-items:center;font-size:14px;max-width:90vw}
+#toast.show{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+#toast button{border:0;background:none;color:#a6e0bf;font-weight:800;padding:0}
+.av-wrap{position:relative;flex:none}
+.sdot{position:absolute;right:-1px;bottom:-1px;width:14px;height:14px;border-radius:50%;border:2px solid var(--head);display:none}
+.sdot.ok{display:block;background:#2fae6a}
+.sdot.busy{display:block;background:#3b8ed8;animation:pulse 1s infinite alternate}
+.sdot.auth{display:block;background:#e39b22}
+.sdot.err{display:block;background:var(--red)}
+@keyframes pulse{to{opacity:.35}}
+.syncbar{display:flex;gap:12px;align-items:center;width:100%;border:0;text-align:left;background:#fff4e0;color:#8a5a10;border-radius:16px;padding:12px 14px;font-weight:600;box-shadow:var(--shadow)}
+.syncbar i,.syncbar svg{font-size:18px}
+.connect{padding:16px}
+.connect p{margin:6px 0 12px;color:var(--muted);font-size:14px;line-height:1.45}
+.connect .row{display:flex;gap:8px}
+.dlg-box .row{flex-wrap:wrap}
+.btn.red{background:var(--red);color:#fff}
+.gd{color:#1fa463}
+</style>
+</head>
+<body>
+<div id="app">
+  <main id="view"></main>
+</div>
+
+<button class="fab" id="fab" onclick="fabAction()" aria-label="Ajouter" title="Ajouter"><i class="fa-solid fa-plus"></i></button>
+
+<nav class="tabbar">
+  <button class="tab" data-tab="home" onclick="go('home')"><i class="fa-solid fa-house"></i>Accueil</button>
+  <button class="tab" data-tab="collection" onclick="go('collection')"><i class="fa-solid fa-tree"></i>Collection</button>
+  <button class="tab" data-tab="calendar" onclick="go('calendar')"><i class="fa-regular fa-calendar"></i>Calendrier</button>
+  <button class="tab" data-tab="journal" onclick="go('journal')"><i class="fa-solid fa-book"></i>Journal</button>
+</nav>
+
+<div class="backdrop" id="backdrop" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet"></div>
+
+<div class="dlg" id="dlg"><div class="dlg-box"><p id="dlgMsg"></p><div class="row" id="dlgBtns"></div></div></div>
+<div id="toast"></div>
+<input type="file" id="fileInput" accept="image/*" hidden>
+<input type="file" id="jsonInput" accept="application/json,.json" hidden>
+<datalist id="spList"></datalist>
+
+<script>
+/* ============ Données de référence ============ */
+const KEY='bonsaiJardin_v1';
+const CARE={
+  arrosage:{label:'Arrosage',icon:'fa-droplet',color:'#3b8ed8'},
+  engrais:{label:'Fertilisation',icon:'fa-flask',color:'#b7832f'},
+  taille:{label:'Taille',icon:'fa-scissors',color:'#2f7d5a'},
+  pincement:{label:'Pincement',icon:'fa-leaf',color:'#5f9a2f'},
+  rempotage:{label:'Rempotage',icon:'fa-seedling',color:'#8a5a3b'},
+  ligature:{label:'Ligature',icon:'fa-link',color:'#6b5ca5'},
+  traitement:{label:'Traitement',icon:'fa-spray-can-sparkles',color:'#c0473b'},
+  protection:{label:'Protection hivernale',icon:'fa-snowflake',color:'#4a7fa6'},
+  autre:{label:'Observation',icon:'fa-pen',color:'#7a7a6e'}
+};
+const AUTO=['arrosage','engrais','taille','rempotage'];
+const CATS={feuillu:'Feuillu',conifere:'Conifère',tropical:'Tropical / intérieur',autre:'Autre'};
+const CAT_PL={feuillu:'les feuillus',conifere:'les conifères',tropical:'les tropicaux',autre:'les autres'};
+const STYLES=['Chokkan (droit formel)','Moyogi (droit informel)','Shakan (penché)','Kengai (cascade)','Han-kengai (semi-cascade)','Bunjin (lettré)','Hokidachi (balai)','Fukinagashi (battu par les vents)','Sokan (double tronc)','Yose-ue (forêt)','Ikadabuki (radeau)','Ishitsuki (sur roche)'];
+const LOCS=['Extérieur','Serre','Véranda','Intérieur'];
+// c=catégorie, w=arrosage (j), e=engrais (j), t=taille (j), r=rempotage (ans)
+const SPECIES={
+  'Érable du Japon (Acer palmatum)':{c:'feuillu',w:1,e:14,t:45,r:2},
+  'Érable trident (Acer buergerianum)':{c:'feuillu',w:1,e:14,t:45,r:2},
+  'Orme de Chine (Ulmus parvifolia)':{c:'feuillu',w:1,e:14,t:30,r:2},
+  'Zelkova (Zelkova serrata)':{c:'feuillu',w:1,e:14,t:30,r:2},
+  'Charme commun (Carpinus betulus)':{c:'feuillu',w:1,e:14,t:45,r:3},
+  'Hêtre du Japon (Fagus crenata)':{c:'feuillu',w:1,e:21,t:60,r:3},
+  'Azalée Satsuki (Rhododendron indicum)':{c:'feuillu',w:1,e:14,t:60,r:2},
+  "Pommier d'ornement (Malus halliana)":{c:'feuillu',w:1,e:14,t:60,r:2},
+  'Cotonéaster (Cotoneaster horizontalis)':{c:'feuillu',w:1,e:14,t:45,r:2},
+  'Troène (Ligustrum sinense)':{c:'feuillu',w:1,e:14,t:30,r:2},
+  'Buis (Buxus sempervirens)':{c:'feuillu',w:2,e:21,t:45,r:3},
+  'Ginkgo (Ginkgo biloba)':{c:'feuillu',w:1,e:21,t:90,r:3},
+  'Glycine (Wisteria sinensis)':{c:'feuillu',w:1,e:14,t:60,r:2},
+  'Pin noir du Japon (Pinus thunbergii)':{c:'conifere',w:2,e:21,t:120,r:4},
+  'Pin blanc du Japon (Pinus parviflora)':{c:'conifere',w:2,e:21,t:180,r:4},
+  'Pin sylvestre (Pinus sylvestris)':{c:'conifere',w:2,e:21,t:120,r:4},
+  'Genévrier de Chine (Juniperus chinensis)':{c:'conifere',w:2,e:21,t:60,r:3},
+  'Genévrier rampant (Juniperus procumbens)':{c:'conifere',w:2,e:21,t:60,r:3},
+  'Mélèze du Japon (Larix kaempferi)':{c:'conifere',w:1,e:21,t:60,r:3},
+  'If commun (Taxus baccata)':{c:'conifere',w:2,e:21,t:90,r:4},
+  'Ficus retusa':{c:'tropical',w:3,e:30,t:45,r:2},
+  'Ficus ginseng (Ficus microcarpa)':{c:'tropical',w:3,e:30,t:45,r:2},
+  'Thé de Fukien (Carmona microphylla)':{c:'tropical',w:2,e:21,t:30,r:2},
+  'Serissa (Serissa foetida)':{c:'tropical',w:2,e:21,t:30,r:2},
+  'Arbre de jade (Portulacaria afra)':{c:'tropical',w:7,e:30,t:60,r:3},
+  'Olivier (Olea europaea)':{c:'autre',w:2,e:21,t:60,r:3}
+};
+const TIP_SHORT=['Repos hivernal','Préparer les rempotages','Saison de rempotage',"Reprise de l'engrais",'Pinçage & entretien','Arrosage soutenu','Protéger de la chaleur','Surveiller les ligatures',"Engrais d'automne","Réduire l'arrosage","Préparer l'hivernage",'Hivernage : gel'];
+const TIPS=[
+  "Repos hivernal : surveillez le gel et arrosez modérément, uniquement hors gel. Bonne période pour ligaturer les conifères.",
+  "Préparez les rempotages (substrat, pots, outils). Taille de structure des feuillus avant le débourrement.",
+  "Pleine saison de rempotage, au gonflement des bourgeons. Protégez encore des gelées tardives.",
+  "Reprise de la fertilisation (attendre environ un mois après un rempotage). Pincez les jeunes pousses.",
+  "Croissance forte : taille d'entretien, pinçage, surveillance des pucerons et de l'arrosage.",
+  "Arrosage quotidien, ombrage partiel aux heures chaudes. Coupe des bougies du pin noir et effeuillage des feuillus vigoureux.",
+  "Chaleur : arrosez matin et soir si nécessaire et abritez du soleil brûlant de l'après-midi.",
+  "Arrosage soutenu. Retirez les ligatures qui marquent l'écorce. Fertilisation légère.",
+  "Fertilisation d'automne, plus riche en potassium. Bonne période pour la ligature des feuillus.",
+  "Réduisez progressivement l'arrosage et l'engrais. Profitez des couleurs d'automne.",
+  "Fin de la fertilisation. Préparez l'hivernage : abritez les espèces sensibles au gel.",
+  "Hivernage : protégez les racines du gel (pots en pleine terre ou serre froide), arrosez peu et seulement hors gel."
+];
+
+/* ============ Utilitaires ============ */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,8);
+const norm=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const cap=s=>s?s.charAt(0).toUpperCase()+s.slice(1):s;
+const iso=d=>{const z=new Date(d.getTime()-d.getTimezoneOffset()*60000);return z.toISOString().slice(0,10)};
+const today=()=>iso(new Date());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const addDays=(s,n)=>{const d=parse(s);d.setDate(d.getDate()+n);return iso(d)};
+const diff=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const fmt=s=>parse(s).toLocaleDateString('fr-FR',{day:'numeric',month:'short'});
+const longDate=s=>parse(s).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});
+const monthYear=s=>parse(s).toLocaleDateString('fr-FR',{month:'long',year:'numeric'});
+const byDateDesc=(a,b)=>b.date.localeCompare(a.date);
+const treeById=id=>S.trees.find(t=>t.id===id);
+const treeName=id=>id?(treeById(id)?.name||'Arbre supprimé'):'Toute la collection';
+const shortSp=s=>{const m=/\(([^)]+)\)/.exec(s||'');return m?m[1]:(s||'Espèce non renseignée')};
+const rel=s=>{const d=diff(s,today());return d===0?"aujourd'hui":d===1?'hier':d<31?`il y a ${d} j`:'le '+fmt(s)};
+const plural=(n,w)=>`${n} ${w}${n>1?'s':''}`;
+
+/* ============ Stockage ============ */
+function load(){try{return JSON.parse(localStorage.getItem(KEY))}catch(e){return null}}
+function persist(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){toast('Stockage plein sur cet appareil')}}
+// Chaque enregistrement reçoit une date de modification (u) ; les suppressions sont mémorisées (deleted)
+// pour que la synchronisation sache fusionner les appareils.
+function snapOf(d){const o={},f=x=>{const {u,...r}=x;return JSON.stringify(r)};[...d.trees,...d.events,...d.journal].forEach(x=>o[x.id]=f(x));o.__user=f(d.user||{});return o}
+function stamp(){
+  const now=Date.now(), cur=snapOf(S), recs=[...S.trees,...S.events,...S.journal];
+  recs.forEach(x=>{if(cur[x.id]!==lastSnap[x.id]&&(lastSnap[x.id]!==undefined||!x.u)) x.u=now});
+  if(cur.__user!==lastSnap.__user) S.user.u=now;
+  for(const id in lastSnap) if(id!=='__user'&&!(id in cur)) S.deleted[id]=now;
+  recs.forEach(x=>{if(S.deleted[x.id]) delete S.deleted[x.id]});
+  lastSnap=cur;
+}
+function save(){stamp();persist();queueSync()}
+function normalize(d){
+  d=d||{};
+  d.user=Object.assign({name:'Antoine',photo:null},d.user);
+  d.trees=(d.trees||[]).map(t=>Object.assign({id:uid(),name:'Sans nom',species:'',cat:'autre',style:'',age:0,since:'',loc:'Extérieur',pot:'',water:2,winter:false,fav:false,photo:null,hue:Math.floor(Math.random()*1e6),notes:''},t,{iv:Object.assign({engrais:21,taille:60,rempotage:730},t.iv),last:Object.assign({},t.last)}));
+  d.events=d.events||[]; d.journal=d.journal||[]; d.deleted=d.deleted||{};
+  return d;
+}
+function seed(){
+  const T=today(), d=n=>addDays(T,-n);
+  const mk=(name,species,o={})=>{
+    const sp=SPECIES[species]||{c:'autre',w:2,e:21,t:60,r:3};
+    const last=Object.assign({arrosage:T,engrais:d(20),taille:d(10),rempotage:d(300+Math.floor(Math.random()*200))},o.last);
+    delete o.last;
+    return Object.assign({id:uid(),name,species,cat:sp.c,style:'Moyogi (droit informel)',age:10,since:d(500),loc:'Extérieur',pot:'',water:sp.w,iv:{engrais:sp.e,taille:sp.t,rempotage:sp.r*365},winter:false,fav:false,photo:null,hue:Math.floor(Math.random()*1e6),notes:''},o,{last});
+  };
+  const trees=[
+    mk('Érable du Japon','Érable du Japon (Acer palmatum)',{fav:true,age:18,pot:'Tokoname ovale émaillé',notes:"Feuillage rouge vif à l'automne. Éviter le plein soleil l'été."}),
+    mk('Pin noir','Pin noir du Japon (Pinus thunbergii)',{fav:true,age:25,pot:'Rectangulaire non émaillé',last:{arrosage:d(4)}}),
+    mk('Genévrier','Genévrier de Chine (Juniperus chinensis)',{style:'Han-kengai (semi-cascade)',age:15,last:{arrosage:d(4)}}),
+    mk('Ficus','Ficus retusa',{loc:'Intérieur',age:8,last:{arrosage:d(1),engrais:d(10)}}),
+    mk('Orme de Chine','Orme de Chine (Ulmus parvifolia)',{style:'Hokidachi (balai)',age:12}),
+    mk('Charme','Charme commun (Carpinus betulus)',{style:'Chokkan (droit formel)',age:20}),
+    mk('Azalée Satsuki','Azalée Satsuki (Rhododendron indicum)',{age:14}),
+    mk('Forêt de mélèzes','Mélèze du Japon (Larix kaempferi)',{style:'Yose-ue (forêt)',age:9}),
+    mk('Hêtre du Japon','Hêtre du Japon (Fagus crenata)',{age:22}),
+    mk('Olivier','Olivier (Olea europaea)',{style:'Shakan (penché)',age:30,winter:true,notes:"Craint les fortes gelées : l'abriter en serre froide pendant l'hiver."}),
+    mk("Pommier d'ornement","Pommier d'ornement (Malus halliana)",{age:7}),
+    mk('Cotonéaster','Cotonéaster (Cotoneaster horizontalis)',{style:'Kengai (cascade)',age:6})
+  ];
+  const [er,pn,gv,fc,,ch]=trees;
+  return {
+    demo:true, user:{name:'Antoine',photo:null}, trees,
+    events:[
+      {id:uid(),type:'traitement',treeId:null,date:addDays(T,3),note:'Traitement préventif (bouillie bordelaise)',done:false},
+      {id:uid(),type:'ligature',treeId:gv.id,date:addDays(T,9),note:'Contrôler les ligatures',done:false}
+    ],
+    journal:[
+      {id:uid(),date:d(1),treeId:fc.id,type:'arrosage',note:''},
+      {id:uid(),date:d(4),treeId:pn.id,type:'arrosage',note:''},
+      {id:uid(),date:d(4),treeId:gv.id,type:'arrosage',note:''},
+      {id:uid(),date:d(6),treeId:er.id,type:'autre',note:'Dernières feuilles tombées, belle ramification visible.'},
+      {id:uid(),date:d(10),treeId:fc.id,type:'engrais',note:'Engrais organique solide'},
+      {id:uid(),date:d(10),treeId:ch.id,type:'taille',note:"Taille d'entretien"},
+      {id:uid(),date:d(15),treeId:pn.id,type:'autre',note:'Retrait des vieilles aiguilles'}
+    ]
+  };
+}
+
+/* ============ Logique des soins ============ */
+const isWinter=ds=>{const m=parse(ds).getMonth();return m>=10||m<=1};
+function interval(t,type,ds=today()){
+  if(type==='arrosage') return (isWinter(ds)&&t.loc!=='Intérieur')?t.water*2:t.water; // rythme hivernal ralenti
+  return t.iv[type]||0;
+}
+const paused=(t,type,ds)=>type==='engrais'&&isWinter(ds)&&t.loc!=='Intérieur'&&t.loc!=='Véranda';
+function nextDue(t,type,ds=today()){
+  const l=t.last[type];
+  if(!l) return type==='arrosage'?ds:null;
+  return addDays(l,interval(t,type,ds));
+}
+function sameSeason(a,b){const k=s=>{const d=parse(s);return d.getMonth()>=10?d.getFullYear():d.getFullYear()-1};return isWinter(a)&&k(a)===k(b)}
+function dueList(ds=today()){
+  const out=[];
+  S.trees.forEach(t=>{
+    AUTO.forEach(type=>{
+      if(!interval(t,type,ds)||paused(t,type,ds)) return;
+      const n=nextDue(t,type,ds);
+      if(n&&n<=ds) out.push({k:'auto',type,tree:t,late:diff(n,ds)});
+    });
+    if(t.winter&&isWinter(ds)){const l=t.last.protection;if(!l||!sameSeason(l,ds)) out.push({k:'auto',type:'protection',tree:t,late:0})}
+  });
+  S.events.forEach(e=>{if(!e.done&&e.date<=ds) out.push({k:'event',type:e.type,ev:e,tree:treeById(e.treeId),late:diff(e.date,ds)})});
+  return out;
+}
+function dayItems(ds){
+  const T=today(), out=[];
+  S.journal.filter(j=>j.date===ds).forEach(j=>out.push({type:j.type,title:(CARE[j.type]||CARE.autre).label,sub:treeName(j.treeId)+(j.note?' · '+j.note:''),st:'done'}));
+  S.events.filter(e=>e.date===ds&&!e.done).forEach(e=>out.push({type:e.type,title:CARE[e.type].label,sub:treeName(e.treeId)+(e.note?' · '+e.note:''),st:ds<T?'late':'plan',js:`act('${e.type}',null,'${e.id}')`,del:e.id}));
+  if(ds===T){
+    dueList(T).forEach(x=>{
+      if(x.k==='auto') out.push({type:x.type,title:CARE[x.type].label,sub:x.tree.name+(x.late>0?` · retard ${x.late} j`:''),st:x.late>0?'late':'todo',js:`act('${x.type}','${x.tree.id}')`});
+      else if(x.ev.date<T) out.push({type:x.type,title:CARE[x.type].label,sub:treeName(x.ev.treeId)+(x.ev.note?' · '+x.ev.note:'')+` · prévu le ${fmt(x.ev.date)}`,st:'late',js:`act('${x.type}',null,'${x.ev.id}')`,del:x.ev.id});
+    });
+  } else if(ds>T){
+    S.trees.forEach(t=>AUTO.forEach(type=>{
+      if(!interval(t,type,T)||paused(t,type,ds)) return;
+      if(nextDue(t,type,T)===ds) out.push({type,title:CARE[type].label,sub:t.name,st:'plan'});
+    }));
+  }
+  return out;
+}
+function upcoming(n=7){
+  const T=today(), out=[];
+  for(let i=1;i<=n&&out.length<5;i++){const ds=addDays(T,i);dayItems(ds).filter(x=>x.type!=='arrosage').forEach(x=>out.push(Object.assign({ds},x)))}
+  return out.slice(0,5);
+}
+function log(type,treeId,note,date=today(),photo=null){S.journal.unshift({id:uid(),date,treeId,type,note:note||'',photo})}
+
+/* ============ Actions ============ */
+let undoState=null;
+const snapshot=()=>{undoState=JSON.stringify(S)};
+function undo(){
+  if(!undoState) return;
+  S=JSON.parse(undoState); undoState=null; save(); render();
+  if(curSheet&&curSheet.kind==='tree') openTree(curSheet.id);
+  $('#toast').classList.remove('show');
+}
+function act(type,treeId,evId){
+  snapshot();
+  if(evId){
+    const
